@@ -1,0 +1,8 @@
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+pydantic>=2.7,<3.0
+prometheus-client>=0.20,<1.0
+# LangChain: core abstractions (messages, tools, callbacks) are always needed
+langchain-core>=1.0,<2.0
+# real LLM provider (only imported when LLM_PROVIDER=anthropic)
+langchain-anthropic>=1.0,<2.0
