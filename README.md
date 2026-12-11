@@ -13,6 +13,7 @@ The project aims to evolve into a comprehensive AgentOps solution by combining A
 https://merve.gitbook.io/merve-docs/devsecops/project-agentops/requirments
 
 ## Architecture
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/d980e7e5-cf61-4066-864b-0240fc8e4a87" />
 
 The current architecture consists of four main components:
 
