@@ -6,6 +6,12 @@ AgentOps is a modular AI agent platform designed to manage agent execution, inte
 
 The project aims to evolve into a comprehensive AgentOps solution by combining AI agent infrastructure with DevOps, automation, observability, and security engineering.
 
+## Project Overview 
+<img width="1646" height="914" alt="image" src="https://github.com/user-attachments/assets/42059e4b-9b32-4888-9c85-3fc19b501ea5" />
+
+## Project Requirments  
+https://merve.gitbook.io/merve-docs/devsecops/project-agentops/requirments
+
 ## Architecture
 
 The current architecture consists of four main components:
