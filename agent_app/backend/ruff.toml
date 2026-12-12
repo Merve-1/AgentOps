@@ -1,0 +1,16 @@
+target-version = "py312"
+line-length = 120
+src = ["src"]
+
+[lint]
+# E/F: errors and unused/undefined names, I: import order, B: bugbear, UP: modern syntax,
+# S: bandit-style security checks
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["E501"]   # line length is a style choice, not a defect
+
+[lint.flake8-bugbear]
+# FastAPI's Depends() in argument defaults is the framework's normal pattern
+extend-immutable-calls = ["fastapi.Depends"]
+
+[lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106", "E702"]   # asserts, dummy secrets, one-line helpers are fine in tests

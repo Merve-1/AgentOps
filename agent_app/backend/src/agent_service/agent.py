@@ -1,12 +1,14 @@
 """The agent loop: guard -> LLM -> (tool -> untrusted-wrap -> LLM)* -> redact."""
 
-import json 
-import logging 
-from dataclasses import dataclass, field 
-from langchain_core.messages import SystemMessage, HumanMessage, ToolMessage
-from .config import Settings 
-from .guards import redact_output, scan_input, wrap_untrusted 
+import json
+import logging
+from dataclasses import dataclass, field
+
 from langchain_core.language_models.chat_models import BaseChatModel
+from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage, ToolMessage
+
+from .config import Settings
+from .guards import redact_output, scan_input, wrap_untrusted
 from .tools import ToolError, ToolRegistry
 
 log = logging.getLogger("agent")

@@ -6,9 +6,10 @@ from __future__ import annotations
 
 import ast
 import operator as op
+from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime, timezone
-from typing import Any, Callable
+from datetime import UTC, datetime
+from typing import Any
 
 from langchain_core.tools import BaseTool, StructuredTool
 
@@ -54,13 +55,13 @@ def calculate(expression: str) -> str:
         tree = ast.parse(expression, mode="eval")
         return str(_eval(tree.body))
     except ZeroDivisionError:
-        raise ToolError("division by zero")
+        raise ToolError("division by zero") from None
     except SyntaxError:
-        raise ToolError("invalid expression")
+        raise ToolError("invalid expression") from None
 
 
 def get_time() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 _DOCS = {

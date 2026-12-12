@@ -1,11 +1,12 @@
 import unittest
 
-from agent_service.agent import Agent
-from agent_service.config import Settings
-from agent_service.llm import MockChatModel
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import AIMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
+
+from agent_service.agent import Agent
+from agent_service.config import Settings
+from agent_service.llm import MockChatModel
 from agent_service.ratelimit import RateLimiter
 from agent_service.tools import ToolError, ToolRegistry
 
