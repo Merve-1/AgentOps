@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: pip
+    directory: /agent_app/backend
+    schedule: { interval: weekly }
+  - package-ecosystem: npm
+    directory: /agent_app/frontend
+    schedule: { interval: weekly }
+  - package-ecosystem: docker
+    directory: /agent_app/backend
+    schedule: { interval: weekly }
+  - package-ecosystem: docker
+    directory: /agent_app/frontend
+    schedule: { interval: weekly }
