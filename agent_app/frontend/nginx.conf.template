@@ -1,0 +1,19 @@
+server {
+    listen 8080;
+    root /usr/share/nginx/html;
+    index index.html;
+    client_max_body_size 16k;
+
+    location = /api/metrics { return 404; }
+
+    location /api/ {
+        proxy_pass http://backend:8000/;
+        proxy_set_header Host $host;
+        proxy_set_header Authorization "Bearer ${AGENTOPS_SERVICE_TOKEN}";
+        proxy_read_timeout 90s;
+    }
+
+    location / {
+        try_files $uri /index.html;
+    }
+}

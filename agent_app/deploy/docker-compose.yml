@@ -1,45 +1,26 @@
-# Keep YOUR server's service names, ports and volumes; only replace secrets with ${VARIABLES}.
-# `name` MUST match your existing project (docker compose ls) so containers are adopted, not duplicated.
 name: agentops
 
 services:
   backend:
-    image: ghcr.io/${GHCR_REPO:-local/agentops}/backend:${IMAGE_TAG:-latest}
-    build:
-      context: ../agent_app/backend
+    build: ../backend
+    env_file: .env
     restart: unless-stopped
-    environment:
-      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
-      LLM_MODEL: ${LLM_MODEL:-claude-sonnet-4-6}
-      LLM_API_KEY: ${LLM_API_KEY:-}
-      SERVICE_TOKENS: ${SERVICE_TOKENS:?SERVICE_TOKENS must be set in deploy/.env}
-      MAX_STEPS: ${MAX_STEPS:-5}
-      MAX_INPUT_CHARS: ${MAX_INPUT_CHARS:-4000}
-      RATE_LIMIT_PER_MIN: ${RATE_LIMIT_PER_MIN:-30}
-      INJECTION_THRESHOLD: ${INJECTION_THRESHOLD:-5}
-      LOG_LEVEL: ${LOG_LEVEL:-INFO}
-    expose:
-      - "8000"                     # reachable by other containers only, never published to the host
+    read_only: true
+    tmpfs: [/tmp]
     cap_drop: [ALL]
-    security_opt:
-      - no-new-privileges:true
-    # Enable one at a time and test: read_only: true  plus  tmpfs: [/tmp]
-    networks: [internal]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    expose: ["8000"]
 
   frontend:
-    image: ghcr.io/${GHCR_REPO:-local/agentops}/frontend:${IMAGE_TAG:-latest}
-    build:
-      context: ../agent_app/frontend
+    build: ../frontend
     restart: unless-stopped
     depends_on:
       backend:
         condition: service_healthy
-    ports:
-      - "${BIND_IP:-127.0.0.1}:${FRONTEND_PORT:-8080}:8080"
+    environment:
+      AGENTOPS_SERVICE_TOKEN: ${AGENTOPS_SERVICE_TOKEN}
     cap_drop: [ALL]
-    security_opt:
-      - no-new-privileges:true
-    networks: [internal]
-
-networks:
-  internal: {}
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "8080:8080"
