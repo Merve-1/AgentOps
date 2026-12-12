@@ -1,0 +1,51 @@
+rules:
+  - id: no-eval-exec
+    languages: [python]
+    severity: ERROR
+    message: eval()/exec() on dynamic input = code execution. In an AI agent this is how prompt injection becomes RCE.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+  - id: no-shell-true
+    languages: [python]
+    severity: ERROR
+    message: subprocess with shell=True enables command injection. Pass an argv list.
+    pattern: subprocess.$F(..., shell=True, ...)
+  - id: no-os-system
+    languages: [python]
+    severity: ERROR
+    message: os.system() runs through a shell - use subprocess.run([...]) with an argv list.
+    pattern: os.system(...)
+  - id: yaml-unsafe-load
+    languages: [python]
+    severity: ERROR
+    message: yaml.load without SafeLoader can construct arbitrary objects. Use yaml.safe_load.
+    patterns:
+      - pattern: yaml.load(...)
+      - pattern-not: yaml.load(..., Loader=yaml.SafeLoader)
+  - id: tls-verify-disabled
+    languages: [python]
+    severity: ERROR
+    message: TLS verification disabled (MITM risk).
+    pattern: requests.$F(..., verify=False, ...)
+  - id: hardcoded-secret
+    languages: [python]
+    severity: WARNING
+    message: Possible hardcoded credential. Load from environment / secret store.
+    patterns:
+      - pattern: $VAR = "..."
+      - metavariable-regex:
+          metavariable: $VAR
+          regex: (?i).*(api_?key|secret|passw(or)?d|token).*
+      - pattern-not: $VAR = ""
+  - id: llm-output-to-shell
+    languages: [python]
+    severity: ERROR
+    message: LLM/model output must never flow into a shell, eval or SQL string (OWASP LLM05 improper output handling).
+    mode: taint
+    pattern-sources:
+      - pattern: $LLM.complete(...)
+    pattern-sinks:
+      - pattern: subprocess.$F(...)
+      - pattern: os.system(...)
+      - pattern: eval(...)
