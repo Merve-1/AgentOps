@@ -15,6 +15,13 @@ interface Message {
   details?: AgentResponse
 }
 
+// crypto.randomUUID() only exists on HTTPS/localhost; plain-HTTP LAN access needs a fallback
+function newSessionId(): string {
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID()
+  const bytes = crypto.getRandomValues(new Uint8Array(16))
+  return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('')
+}
+
 function App() {
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -27,7 +34,7 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [health, setHealth] = useState('Checking...')
   const [ready, setReady] = useState('Checking...')
-  const [sessionId] = useState(() => crypto.randomUUID())
+  const [sessionId] = useState(newSessionId)
 
   useEffect(() => {
     async function checkService() {
